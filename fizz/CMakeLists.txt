@@ -60,7 +60,7 @@ endif()
 find_package(fmt CONFIG REQUIRED)
 
 find_package(OpenSSL REQUIRED)
-find_package(Glog REQUIRED)
+find_package(glog CONFIG QUIET)
 add_compile_definitions(GLOG_USE_GLOG_EXPORT)
 find_package(Threads REQUIRED)
 find_package(Zstd REQUIRED)
@@ -214,7 +214,6 @@ target_include_directories(
     ${sodium_INCLUDE_DIR}
     ${ZSTD_INCLUDE_DIR}
   PRIVATE
-    ${GLOG_INCLUDE_DIRS}
     ${FIZZ_INCLUDE_DIRECTORIES}
 )
 
@@ -266,7 +265,7 @@ target_link_libraries(fizz
     ZLIB::ZLIB
     ${ZSTD_LIBRARY}
   PRIVATE
-    ${GLOG_LIBRARIES}
+    glog::glog
     ${GFLAGS_LIBRARIES}
     ${FIZZ_LINK_LIBRARIES}
     ${CMAKE_DL_LIBS}
