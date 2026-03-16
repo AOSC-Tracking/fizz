@@ -494,7 +494,7 @@ if(BUILD_EXAMPLES)
     DESTINATION ${BIN_INSTALL_DIR}
   )
   add_executable(EncryptedRecordBench record/test/EncryptedRecordBench.cpp)
-  target_link_libraries(EncryptedRecordBench fizz Folly::folly_benchmark)
+  target_link_libraries(EncryptedRecordBench fizz Folly::follybenchmark)
   set_target_properties(
     EncryptedRecordBench PROPERTIES OUTPUT_NAME fizz-encryptedrecordbench
   )
